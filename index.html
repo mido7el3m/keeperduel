@@ -3,33 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Keeper Duel 3D - Final Stable</title>
+<title>Keeper Duel 3D - Ultimate Pro</title>
 <style>
 :root{--ink:#fff;--glass:rgba(255,255,255,.16);--edge:rgba(255,255,255,.5);--hud:rgba(8,24,44,.65)}
 html,body{height:100%;margin:0;background:#030b14;overflow:hidden;touch-action:none;color:var(--ink);font-family:system-ui,sans-serif;-webkit-user-select:none;user-select:none}
-#root{position:fixed;left:0;top:0;width:100%;height:100%;z-Index:10}
-#c{position:absolute;left:0;top:0;display:block;z-Index:1}
-#hud{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:var(--hud);padding:6px 18px;border-radius:99px;font-weight:800;font-size:15px;backdrop-filter:blur(6px);white-space:nowrap;direction:ltr;z-index:30}
-#msg{position:fixed;left:0;right:0;top:22%;text-align:center;font-size:38px;font-weight:900;font-style:italic;text-shadow:0 3px 12px #000c;opacity:0;transition:opacity .2s;pointer-events:none;z-index:35}
-#ret{position:fixed;left:50%;top:50%;width:10px;height:10px;margin:-5px;border:2px solid #fffa;border-radius:50%;pointer-events:none;z-index:30}
-button{position:fixed;border:2px solid var(--edge);background:var(--glass);color:#fff;font:800 22px system-ui,sans-serif;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(6px);touch-action:none;cursor:pointer;z-index:30;-webkit-tap-highlight-color:transparent}
-button:active{transform:scale(.92);background:rgba(255,255,255,.35)}
+#root{position:fixed;left:0;top:0;width:100%;height:100%;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+#root.rot{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-right,0px);--sb:env(safe-area-inset-left,0px)}
+#root.rot.flip{--sl:env(safe-area-inset-bottom,0px);--sr:env(safe-area-inset-top,0px);--st:env(safe-area-inset-left,0px);--sb:env(safe-area-inset-right,0px)}
+#root:not(.rot) #flip{display:none}
+#c{position:absolute;left:0;top:0;display:block}
+#hud{position:fixed;left:50%;top:12px;transform:translateX(-50%);background:var(--hud);padding:6px 18px;border-radius:99px;font-weight:800;font-size:15px;backdrop-filter:blur(6px);white-space:nowrap;direction:ltr;z-index:20}
+#msg{position:fixed;left:0;right:0;top:22%;text-align:center;font-size:38px;font-weight:900;font-style:italic;text-shadow:0 3px 12px #000c;opacity:0;transition:opacity .2s;pointer-events:none;z-index:25}
+#ret{position:fixed;left:50%;top:50%;width:10px;height:10px;margin:-5px;border:2px solid #fffa;border-radius:50%;pointer-events:none;z-index:20}
+button{position:fixed;border:2px solid var(--edge);background:var(--glass);color:#fff;font:800 22px system-ui,sans-serif;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;backdrop-filter:blur(6px);touch-action:none;cursor:pointer;z-index:20;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.92)}
 button small{font-size:10px;font-weight:800;text-shadow:0 1px 2px #000}
-#shoot{right:20px;bottom:26px;width:96px;height:96px}
-#pass{right:126px;bottom:34px;width:74px;height:74px;font-size:22px;border-color:#5ac8fa}
-#tackle{right:212px;bottom:34px;width:74px;height:74px;font-size:20px;border-color:#ff9500}
-#skill{right:126px;bottom:34px;width:74px;height:74px;font-size:22px;border-color:#ffd60a}
-#lock{right:12px;top:10px;border-radius:99px;padding:6px 14px;font-size:12px;flex-direction:row}
-#flip{left:12px;top:10px;border-radius:99px;padding:6px 14px;font-size:12px;flex-direction:row}
-#bar{position:fixed;right:20px;bottom:195px;width:92px;height:8px;border-radius:9px;background:#0007;opacity:0;overflow:hidden;border:1px solid #fff4;z-index:30}
+#shoot{right:20px;bottom:26px;width:92px;height:92px}
+#pass{right:122px;bottom:34px;width:72px;height:72px;font-size:22px;border-color:#5ac8fa}
+#tackle{right:206px;bottom:34px;width:72px;height:72px;font-size:20px;border-color:#ff9500}
+#skill{right:122px;bottom:34px;width:72px;height:72px;font-size:22px;border-color:#ffd60a}
+#lock{right:12px;top:10px;border-radius:99px;padding:6px 12px;font-size:12px;flex-direction:row}
+#flip{left:12px;top:10px;border-radius:99px;padding:6px 12px;font-size:12px;flex-direction:row}
+#bar{position:fixed;right:20px;bottom:195px;width:92px;height:8px;border-radius:9px;background:#0007;opacity:0;overflow:hidden;border:1px solid #fff4;z-index:20}
 #pw{display:block;height:100%;width:0;background:linear-gradient(90deg,#34c759,#ffd60a,#ff3b30)}
-#jb{position:fixed;width:130px;height:130px;margin:-65px;border-radius:50%;background:var(--glass);border:2px solid var(--edge);pointer-events:none;z-index:30}
-#jk{position:absolute;left:37.5px;top:37.5px;width:55px;height:55px;border-radius:50%;background:#fff;opacity:.85}
+#jb{position:fixed;width:120px;height:120px;margin:-60px;border-radius:50%;background:var(--glass);border:2px solid var(--edge);pointer-events:none;z-index:20}
+#jk{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#fff;opacity:.85}
 #mn{left:12px;top:50px;border-radius:99px;padding:6px 12px;font-size:12px;flex-direction:row}
-#cv{right:126px;bottom:46px;border-radius:99px;padding:8px 14px;font-size:13px;flex-direction:row}
-#aim{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border:3px solid #ffd60a;border-radius:50%;pointer-events:none;z-index:30}
+#cv{right:124px;bottom:46px;border-radius:99px;padding:8px 14px;font-size:13px;flex-direction:row}
+#aim{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border:3px solid #ffd60a;border-radius:50%;pointer-events:none;z-index:20}
 #aim:after{content:'';position:absolute;left:10px;top:10px;width:8px;height:8px;border-radius:50%;background:#ffd60a}
-.modal{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:rgba(4,12,24,.96);backdrop-filter:blur(14px);text-align:center;overflow-y:auto;padding:16px;box-sizing:border-box}
+.modal{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;background:rgba(4,12,24,.96);backdrop-filter:blur(14px);text-align:center;overflow-y:auto;padding:16px;box-sizing:border-box}
 .modal h1{margin:4px 0;font-size:26px;color:#ffd60a}
 .modal p{margin:0 0 8px;font-size:13px;color:#94a3b8}
 .stitle{font-size:13px;color:#38bdf8;font-weight:700;margin:6px 0 2px}
@@ -44,11 +47,14 @@ button small{font-size:10px;font-weight:800;text-shadow:0 1px 2px #000}
 .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:3px}
 .card b{font-size:13px;color:#fff}.card span{font-size:11px;color:#cbd5e1}.card button{font-size:11px;padding:4px 10px;margin-top:3px}
 .statsbar{display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.5);padding:4px 14px;border-radius:99px;margin-bottom:6px;font-size:14px;color:#ffd60a;font-weight:800}
+input.txt{background:#0b2238;color:#fff;border:1px solid #38bdf8;padding:6px 12px;border-radius:99px;font-size:13px;text-align:center;outline:none;width:180px}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
 </head>
 <body>
 <div id="root">
+<canvas id="c"></canvas><div id="vig"></div>
 <div id="hud">You <b>0</b> : <b>0</b> Keeper</div>
 <div id="msg"></div><div id="ret"></div>
 <button id="lock">🔒 Shift lock on</button>
@@ -64,7 +70,7 @@ button small{font-size:10px;font-weight:800;text-shadow:0 1px 2px #000}
 <div id="menu" class="modal">
   <div class="statsbar"><span>💰 <b id="uiCoins">300</b></span><span>🏆 <b id="uiPts">0</b></span></div>
   <h1>⚽ Keeper Duel 3D</h1>
-  <p>النسخة المستقرة والمكتملة أوفلاين</p>
+  <p>الإصدار الشامل: أوفلاين، المتجر، التطوير والأونلاين</p>
   <div class="stitle">اختر الطور:</div>
   <div id="mds" class="row"></div>
   <div id="teamBox" class="tbox" style="display:none">
@@ -77,6 +83,7 @@ button small{font-size:10px;font-weight:800;text-shadow:0 1px 2px #000}
   <div class="row" style="margin-top:6px">
     <button id="btnShop">🛒 المتجر</button>
     <button id="btnUpgrade">⚡ التطوير</button>
+    <button id="btnOnline" style="background:#2563eb">🌐 أونلاين</button>
   </div>
   <button id="go" class="actbtn">▶ ابدأ المباراة</button>
 </div>
@@ -96,6 +103,18 @@ button small{font-size:10px;font-weight:800;text-shadow:0 1px 2px #000}
   <h1>⚡ تطوير اللاعب</h1>
   <div id="upgradesList" class="grid"></div>
   <button class="clsbtn" id="closeUpgrade">إغلاق</button>
+</div>
+
+<div id="onlineModal" class="modal" style="display:none">
+  <h1>🌐 اللعب الجماعي أونلاين</h1>
+  <p>أنشئ غرفة أو انضم لغرفة صديقك عبر المعرف (ID)</p>
+  <div class="tbox" style="flex-direction:column;width:100%;max-width:320px">
+    <div>معرفك: <b id="myPeerId" style="color:#38bdf8">-</b></div>
+    <input type="text" id="joinPeerId" class="txt" placeholder="ID الصديق">
+    <button id="btnConnectPeer" style="border-radius:99px;padding:6px 16px;font-size:13px">اتصال</button>
+  </div>
+  <div id="onlineStatus" style="color:#34c759;font-weight:700;font-size:13px;margin-top:4px">جاري الاتصال بالسيرفر...</div>
+  <button class="clsbtn" id="closeOnline">إغلاق</button>
 </div>
 
 <button id="flip">🔄 Flip</button>
@@ -329,7 +348,7 @@ function setup(){
   if(att>=5){
     const won=score>=3;
     if(won){userData.coins+=120;userData.pts+=50;saveGame();say('فزت بالمباراة! +120 عملة','#34c759')}
-    else{userData.coins+=40;saveGame();say('انتهت المباراة! +40 عملة','#ffd54a')}
+    else{userData.coins+=40;saveGame();saveGame();say('انتهت المباراة! +40 عملة','#ffd54a')}
     mt=3.2;setTimeout(()=>{if(mode&&mode<4&&att>=5)$('mn').onclick()},3300);return;
   }
   att++;hud();has=false;flk=rl=null;cd=0;charging=false;charge=0;kickT=0;wallJ=0;sT=0;ru=null;kQ=0;
@@ -365,7 +384,7 @@ const aimDn=e=>{c.setPointerCapture(e.pointerId);ap={s:pt(e),l:pt(e)}};
 const aimMv=e=>{if(!ap)return;const q=pt(e);if(mode!==2){aim.x=cl(aim.x-(q[0]-ap.l[0])*.014,-GW-1.5,GW+1.5);aim.y=cl(aim.y-(q[1]-ap.l[1])*.014,.1,GH+1.2)}ap.l=q};
 const aimUp=e=>{if(!ap)return;const q=pt(e),dx=q[0]-ap.s[0],dy=q[1]-ap.s[1];ap=null;if(mode===2){if(Math.hypot(dx,dy)<18||ku.d||pend)return;const hi=dy<-Math.abs(dx);ku={x:hi?0:-Math.sign(dx)*GW*.85,d:true,hi};return}};
 
-const MS=[0,0],MP=[],mc={x:0,z:0};let mClk=180,mSt=0,mTm=0,gT=0,own=null,cp=null,swT=0,pasT=null,mkr=null;
+let LQ=0;const MS=[0,0],MP=[],mc={x:0,z:0};let mClk=180,mSt=0,mTm=0,gT=0,own=null,cp=null,swT=0,pasT=null,mkr=null;
 const fmt=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 $('pass').onclick=()=>mPass();$('tackle').onclick=()=>mPHTackle();
 
@@ -457,9 +476,6 @@ skEl.addEventListener('pointerdown',e=>{e.preventDefault();skEl.setPointerCaptur
 skEl.addEventListener('pointermove',e=>{if(!sk)return;const q=pt(e),dx=q[0]-sk[0],dy=q[1]-sk[1];if(Math.hypot(dx,dy)<30)return;sk=null;const d=dirOf(dx,dy);if(d===3)flick();else if(d===2)roulette();else if(d===4)heel();else{charge=.7;kick(5);charge=0}});
 ['pointerup','pointercancel'].forEach(n=>skEl.addEventListener(n,()=>{sk=null}));
 $('lock').onclick=()=>{lock=!lock;$('lock').textContent='🔒 Shift lock '+(lock?'on':'off');ret.style.display=lock?'block':'none'};
-window.addEventListener('keydown',e=>{if(e.repeat)return;K[e.code]=1;if((!mode||mode===4)&&e.code in KS){charging=true;charge=0;shotType=KS[e.code]}if(!mode){if(e.code==='KeyF')flick();if(e.code==='KeyG')roulette();if(e.code==='KeyH')heel();if(e.code==='KeyT')tackleAction()}if(mode===4&&e.code==='KeyQ')mPass()});
-window.addEventListener('keyup',e=>{K[e.code]=0;if((!mode||mode===4)&&e.code in KS)release()});
-$('tackle').onclick=()=>tackleAction();
 
 function upd(dt){
   const speedBoost=1+(userData.stats.speed-1)*0.1;
@@ -494,7 +510,7 @@ function upd(dt){
   
   const dg=GZ-p.pos.z,adv=has&&!pend&&!flk?cl((22-dg)/14,0,1)*DK.rc:0;k.z+=cl(GZ-.9-adv-k.z,-3.2*dt,6*dt);const kz=k.z;
   if(k.rt>0){k.rt-=dt;if(k.rt<=0&&b.v.z>2){const t=Math.max(.05,(kz-b.pos.z)/b.v.z);k.tg=cl(b.pos.x+b.v.x*t+k.err,-GW-.7,GW+.7);k.dv=true}}
-  if(k.dv&&b.v.z<1)k.dv=false;if(k.bt>0){k.bt-=dt;k.tg=k.bs*GW*.85;k.dv=true;if(k.bt<=0)k.dv=false}else if(!k.dv)k.tg=cl(b.pos.x*.55,-GW+.7,GW+.7);
+  if(k.dv&&b.v.z<1)k.dv=false;if(k.bt>0){k.bt-=dt;k.tg=k.bs*GW*.85;k.dv=true;if(k.bt<=0)k.dv=false}else if(!k.dv)k.tg=cl(b.pos.x*.55,-GW-.7,GW+.7);
   if(mode===2){k.tg=ku.x;k.dv=ku.d}const kd=k.tg-k.x,mv=Math.sign(kd)*Math.min(Math.abs(kd),(mode===2?7.5:k.dv?DK.dv:DK.sp)*dt);k.x+=mv;k.vx+=(mv/dt-k.vx)*Math.min(1,dt*12);
   const dive=Math.min(1,Math.abs(k.vx)/3.5);
   if(!flk&&!pend&&Math.abs(b.pos.z-kz)<.9&&Math.abs(b.pos.x-k.x)<(mode===2?1.4:DK.w)+.5*dive&&b.pos.y<(mode===2&&ku.hi?3.2:2.35)&&(b.v.z>0||has)){
@@ -525,7 +541,7 @@ function upd(dt){
 }
 
 const DF=[{n:'سهل',rt:.55,er:3.2,sp:3,dv:3.6,rc:2,w:.8,fb:.85},{n:'عادي',rt:.4,er:2.2,sp:3.6,dv:4.6,rc:5,w:1,fb:.55},{n:'صعب',rt:.28,er:1.2,sp:4.2,dv:5.8,rc:8,w:1.15,fb:.3},{n:'أسطوري',rt:.18,er:.5,sp:5,dv:7,rc:11,w:1.3,fb:.12}];
-let DK=DF[1],paused=true;const mnu=$('menu'),dfs=$('dfs'),mds=$('mds');
+let DK=DF[1],paused=true,md=0;const mnu=$('menu'),dfs=$('dfs'),mds=$('mds');
 DF.forEach((d,i)=>{const bt=document.createElement('button');bt.textContent=d.n;bt.className=i===1?'on':'';bt.onclick=()=>{DK=d;[...dfs.children].forEach(c=>c.className='');bt.className='on'};dfs.appendChild(bt)});
 const MD=['التدريب الحر','جزاء: أنا اللاعب','جزاء: أنا الحارس','ركلات حرة','مباراة 5 ضد 5'];
 MD.forEach((n,i)=>{const bt=document.createElement('button');bt.textContent=n;bt.className=i?'':'on';bt.onclick=()=>{md=i;[...mds.children].forEach(c=>c.className='');bt.className='on';$('teamBox').style.display=(md===4)?'flex':'none'};mds.appendChild(bt)});
@@ -534,17 +550,36 @@ $('btnShop').onclick=()=>{buildShop();$('shopModal').style.display='flex'};
 $('closeShop').onclick=()=>{$('shopModal').style.display='none'};
 $('btnUpgrade').onclick=()=>{buildUpgrades();$('upgradeModal').style.display='flex'};
 $('closeUpgrade').onclick=()=>{$('upgradeModal').style.display='none'};
+$('btnOnline').onclick=()=>{$('onlineModal').style.display='flex';initPeer()};
+$('closeOnline').onclick=()=>{$('onlineModal').style.display='none'};
+
+let peer=null,conn=null;
+function initPeer(){
+  if(peer)return;
+  peer=new Peer();
+  peer.on('open',id=>{$('myPeerId').textContent=id;$('onlineStatus').textContent='متصل بالسيرفر بنجاح!'});
+  peer.on('connection',c=>{conn=c;setupPeer();$('onlineStatus').textContent='متصل بصديق!'});
+}
+$('btnConnectPeer').onclick=()=>{
+  const id=$('joinPeerId').value.trim();if(!id)return;
+  conn=peer.connect(id);setupPeer();$('onlineStatus').textContent='جاري الاتصال...';
+};
+function setupPeer(){
+  conn.on('open',()=>{$('onlineStatus').textContent='تم الاتصال بنجاح!'});
+  conn.on('data',data=>{if(data.type==='ball')b.pos.copy(data.pos),b.v.copy(data.v)});
+}
 
 $('go').onclick=()=>{mnu.style.display='none';paused=false;mode=md;msgEl.style.opacity=0;mt=0;LT.length=0;ru=null;kQ=0;score=saves=att=0;pend=null;charging=false;ui();hud();k.z=GZ-.9;k.x=0;applyTeamKits(uTeamSel.value,aiTeamSel.value);reset(true);if(!mode)say('Beat the keeper!')};
 $('mn').onclick=()=>{paused=true;mnu.style.display='flex';refreshUI()};
 try{R.compile(S,cam)}catch(e){}let last=performance.now();
 function loop(now){
   requestAnimationFrame(loop);const dt=Math.min((now-last)/1000,1/30);last=now;
-  if(!paused){if(mode===4)updM(dt);else{upd(dt);if(mode===1||mode===3)aimUpd()}}
+  if(!paused){
+    if(mode===4)updM(dt);else{upd(dt);if(mode===1||mode===3)aimUpd()}
+    if(conn&&conn.open)conn.send({type:'ball',pos:b.pos,v:b.v});
+  }
   R.render(S,cam);
 }
-$('flip').onclick=()=>{flip=!flip;size()};size();window.addEventListener('resize',size);
+$('flip').onclick=()=>{flip=!flip;size()};size();addEventListener('resize',size);
 refreshUI();reset(true);hud();say('Welcome!');requestAnimationFrame(loop);
-</script>
-</body>
-  </html>
+</script></body></html>
